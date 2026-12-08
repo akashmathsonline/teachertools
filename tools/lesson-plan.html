@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Lesson Plan Studio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>AI Lesson Plan Studio — Akash Srivastva</title>
+  <link rel="icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
   <style>
+    @media print { .akm-site-header, .akm-site-footer { display: none !important; } }
     .lp-app, .lp-app * { box-sizing: border-box; }
     .lp-app {
       --cream:        #FFF7EF;
@@ -95,12 +98,11 @@
 
     /* META TABLE */
     .lp-meta-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
-    .lp-meta-table td { border: 1px solid var(--peach); padding: 8px 12px; font-size: 0.88rem; }
+    .lp-meta-table td { border: 1px solid var(--peach); padding: 8px 12px; font-size: 14px; }
     .lp-meta-lbl { font-weight: 700; background: var(--cream-deep); color: var(--purple-deep); width: 18%; }
     .lp-meta-val { color: var(--ink); font-weight: 600; width: 32%; }
 
     /* SECTIONS */
-        /* SECTIONS */
     .lp-sec-title { font-size: 16px; color: var(--purple-deep); background: linear-gradient(90deg, var(--lavender) 0%, transparent 100%); padding: 9px 15px; border-left: 5px solid var(--purple); border-radius: 0 8px 8px 0; margin: 28px 0 14px 0; }
     .lp-content p, .lp-content li { font-size: 14px; line-height: 1.6; color: var(--ink); }
     .lp-content ul { padding-left: 20px; margin: 8px 0; }
@@ -111,29 +113,16 @@
     .lp-table th { background: var(--purple-deep); color: #fff; font-weight: 600; }
 
     /* PERIOD CARDS */
-    .lp-period-card { border: 1px solid var(--peach); border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; background: #FFFDFB; page-break-inside: avoid; } /* Page break fix */
+    .lp-period-card { border: 1px solid var(--peach); border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; background: #FFFDFB; page-break-inside: avoid; }
     .lp-period-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--peach); padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
     .lp-period-num { font-weight: 700; color: var(--coral-deep); font-size: 14px; }
     .lp-period-name { font-weight: 700; color: var(--purple-deep); font-size: 16px; }
     .lp-block-row { margin-bottom: 10px; font-size: 14px; line-height: 1.55; }
     .lp-block-lbl { font-weight: 700; color: var(--purple-deep); text-transform: uppercase; font-size: 12px; letter-spacing: 0.04em; }
 
-    /* PERIOD TABLE */
-    .lp-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-    .lp-table th, .lp-table td { border: 1px solid var(--peach); padding: 9px 12px; font-size: 0.86rem; text-align: left; }
-    .lp-table th { background: var(--purple-deep); color: #fff; font-weight: 600; }
-
-    /* PERIOD CARDS */
-    .lp-period-card { border: 1px solid var(--peach); border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; background: #FFFDFB; }
-    .lp-period-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--peach); padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-    .lp-period-num { font-weight: 700; color: var(--coral-deep); font-size: 0.95rem; }
-    .lp-period-name { font-weight: 700; color: var(--purple-deep); font-size: 1.1rem; }
-    .lp-block-row { margin-bottom: 10px; font-size: 0.91rem; line-height: 1.55; }
-    .lp-block-lbl { font-weight: 700; color: var(--purple-deep); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.04em; }
-
     /* SIGNATURE STRIP */
     .lp-sig-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 50px; padding-top: 15px; border-top: 2px dashed var(--peach); gap: 15px; flex-direction: row; }
-    .lp-sig-box { text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--ink); flex: 1; min-width: 100px; }
+    .lp-sig-box { text-align: center; font-size: 14px; font-weight: 700; color: var(--ink); flex: 1; min-width: 100px; }
     .lp-sig-line { border-top: 1px solid var(--ink); margin-bottom: 6px; width: 100%; }
 
     /* MODALS */
@@ -159,34 +148,27 @@
       .lp-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
       .editable-mode-active [contenteditable="true"] { outline: none !important; }
       
-      /* FIX: Header Flex - Logos side by side */
+      /* HAR CARD KE BAAD PAGE BREAK */
+      .lp-period-card { 
+          page-break-after: always !important; 
+          break-after: page !important; 
+          margin-bottom: 0 !important;
+          border: 1px solid #ccc !important;
+      }
+      .lp-period-card:last-child { page-break-after: auto !important; break-after: auto !important; }
+
+      /* HEADER FIX */
       .lp-header-flex { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
-      .lp-logo-holder { display: flex !important; } /* Force show if they exist */
+      .lp-logo-holder { display: flex !important; }
       
-      /* FIX: Signatures Side by Side */
+      /* SIGNATURE FIX */
       .lp-sig-row { display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: flex-end !important; }
       .lp-sig-box { flex: 1 !important; }
 
-      /* FIX: Page breaks for cards */
-      .separate-period-pages .lp-period-card { page-break-after: always !important; break-after: page !important; }
-
-      /* NAYA FIX: Card View headers aur signatures print me dikhane ke liye */
-    body.force-print-headers .lp-injected-header {
-        display: block !important;
-        border-bottom: 2px dashed var(--peach) !important;
-        margin-bottom: 18px !important;
-        padding-bottom: 14px !important;
+      /* REPEAT HEADER/SIGNATURE FIX */
+      body.force-print-headers .lp-injected-header { display: block !important; margin-bottom: 10px !important; padding-bottom: 5px !important; border-bottom: 1px solid #000 !important; }
+      body.force-print-sigs .lp-injected-sig { display: flex !important; justify-content: space-between !important; margin-top: 20px !important; padding-top: 10px !important; border-top: 1px solid #000 !important; }
     }
-    
-  
-             body.force-print-sigs .lp-injected-sig {
-        display: flex !important;
-        justify-content: space-between !important;
-        margin-top: 30px !important;
-        padding-top: 14px !important;
-        border-top: 2px dashed var(--peach) !important;
-    }
-  }
 
     /* MOBILE FRIENDLY */
     @media (max-width: 768px) {
@@ -198,7 +180,7 @@
       .lp-header-flex { flex-direction: column; gap: 10px; }
       .lp-logo-holder { width: 60px; height: 60px; }
       .lp-school-name { font-size: 1.4rem; }
-      .lp-meta-table td { font-size: 0.75rem; padding: 6px; }
+      .lp-meta-table td { font-size: 12px; padding: 6px; }
       .lp-meta-lbl { width: 25%; }
       .lp-meta-val { width: 25%; }
       .lp-sig-row { flex-direction: column; gap: 20px; align-items: center; }
@@ -214,12 +196,13 @@
 </head>
 <body>
 
+<div id="akmHeaderMount"></div>
 <div class="lp-app" id="lpAppRoot">
   <div class="lp-container">
     
     <div class="lp-hero">
       <h1 class="lp-hero-title lp-display">Dynamic Lesson Plan Studio</h1>
-      <div class="lp-hero-sub">AI-Powered NEP 2023 Planning & Formatting Engine</div>
+      <div class="lp-hero-sub">AI-Powered NEP 2020 AND NCF 2023 Planning & Formatting Engine</div>
     </div>
 
     <!-- STEP 1 -->
@@ -265,6 +248,18 @@
             <option value="1">1 Period</option><option value="2">2 Periods</option><option value="3">3 Periods</option>
             <option value="4">4 Periods</option><option value="5">5 Periods</option><option value="6">6 Periods</option>
             <option value="8">8 Periods</option><option value="10">10 Periods</option><option value="12">12 Periods</option>
+          </select>
+        </div>
+        
+        <!-- Period Duration -->
+        <div class="lp-field">
+          <label>Period Duration (Timing)</label>
+          <select id="inpDuration" class="lp-select" onchange="updatePrompt()">
+            <option value="30 Mins">30 Mins</option>
+            <option value="35 Mins">35 Mins</option>
+            <option value="40 Mins" selected>40 Mins (Standard)</option>
+            <option value="45 Mins">45 Mins</option>
+            <option value="1 Hour">1 Hour</option>
           </select>
         </div>
       </div>
@@ -334,7 +329,7 @@
           <div class="lp-header-center">
             <h1 class="lp-school-name lp-display lp-editable" id="outSchool">[SCHOOL NAME]</h1>
             <div class="lp-sub-title">LESSON PLAN (<span id="outSession" class="lp-editable">2026–27</span>)</div>
-            <div class="lp-editable" style="font-size:0.85rem; color:var(--ink-soft); font-weight:600;" id="outCurriculum">Aligned with NEP 2020 & NCF 2023</div>
+            <div class="lp-editable" style="font-size:0.85rem; color:var(--ink-soft); font-weight:600;" id="outCurriculum">Aligned with NEP 2020 AND NCF 2023</div>
           </div>
           <div class="lp-logo-holder" id="outLogoRightBox"><img id="outLogoRight" src="" alt="" /></div>
         </div>
@@ -427,15 +422,17 @@
     const topic = document.getElementById('inpTopic').value.trim() || 'Topic Name';
     const book = document.getElementById('inpBookManual').value.trim() || 'NCERT textbook';
     const periods = document.getElementById('inpPeriods').value;
+    const duration = document.getElementById('inpDuration').value;
     const special = document.getElementById('inpSpecial').value.trim();
     const isPdf = document.getElementById('chkPdfUpload').checked;
 
-    let prompt = `Act as an Expert Indian Educator. Generate a structured NEP 2023 Lesson Plan.
+    let prompt = `Act as an Expert Indian Educator. Generate a structured NEP 2020 AND NCF 2023 Lesson Plan.
 Class: ${cls}
 Subject: ${sub}
 Chapter/Topic: ${topic}
 Reference Book: ${book}
 Allocated Periods: ${periods === 'Auto-Decide by AI' ? 'Determine the best number of periods yourself (between 3 to 12)' : periods}
+Period Duration: ${duration}
 `;
 
     if (isPdf) prompt += `\nIMPORTANT: I am providing reference PDF/material. Strictly base the lesson plan on it.\n`;
@@ -450,16 +447,18 @@ Output Format MUST strictly follow these exact headings for the parser:
 2. LEARNING OUTCOMES
 (Provide 5-6 bullet points of competencies)
 
-(For EACH period, output exactly this structure:)
+(For EACH period, output exactly this structure. AI MUST decide how to break down the ${duration} into Intro, Explanation, Assimilation, Questions, etc.)
 PERIOD 1: [Name of Topic]
-Time: 40 Min
+Time: ${duration}
 Focus: [Core concept]
 Learning Outcomes: [Specific outcome]
 Teaching Method: [Aids used]
-Teaching-Learning Process: [How to teach]
-Assimilation: [Student activity]
-Assessment: [Questions]
-Homework: [Task]
+Teaching-Learning Process: 
+- Introduction (X mins): [How to start]
+- Explanation (X mins): [Main teaching part]
+- Assimilation (X mins): [Student activity]
+- Questions (X mins): [Quick check]
+- Homework (X mins): [Task]
 Outcomes: [Result]
 
 (After all periods, end with:)
@@ -585,27 +584,58 @@ STRICT RULES:
     document.getElementById('printSheet').scrollIntoView({behavior: 'smooth'});
   }
 
-    function renderModelBCards(list) {
+  function renderModelBCards(list) {
     const cont = document.getElementById('outModelBContainer'); cont.innerHTML = "";
+    
+    // outSchool se school ka naam uthayenge jo header me update hota hai
+    const schoolName = document.getElementById('outSchool').innerText || 'SAINIK SCHOOL NALANDA';
+    const classSubject = document.getElementById('outClassSubject').innerText || 'Class - Subject';
+    
+    // Authorities ko dynamic karein
+    const auth1 = document.getElementById('inpAuth1').value || 'Subject Teacher';
+    const auth2 = document.getElementById('inpAuth2').value || 'SR. MASTER';
+    const auth3 = document.getElementById('inpAuth3').value || 'PRINCIPAL';
+    
     list.forEach(p => {
+      // AI ke diye gaye process ko jaisa hai waisa hi rakhenge (sirf line breaks add karenge)
+      let processHtml = p.pres.replace(/\n/g, '<br>');
+      
+      // Agar AI ne bold (**) ya italics (*) use kiya hai toh unko HTML me convert karenge
+      processHtml = processHtml.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      processHtml = processHtml.replace(/\*(.*?)\*/g, '<em>$1</em>');
+
       cont.innerHTML += `
         <div class="lp-period-card">
-          <!-- Ye div add kiya hai aur isko close bhi kiya hai -->
-          <div class="lp-injected-header">
-              <h1 class="lp-school-name" style="font-size: 1.2rem;">${document.getElementById('outSchool').innerText}</h1>
-              <div style="font-size: 0.8rem;">Lesson Plan - ${document.getElementById('outClassSubject').innerText}</div>
+          
+          <!-- HEADER: Har Card ke upar school name center me (Dynamic) -->
+          <div style="text-align: center; border-bottom: 2px solid var(--peach); padding-bottom: 10px; margin-bottom: 15px;">
+              <h2 style="font-size: 16px; font-weight: 700; color: var(--purple-deep); margin: 0; text-transform: uppercase;">${schoolName}</h2>
+              <div style="font-size: 12px; color: var(--ink-soft); margin-top: 2px;">Lesson Plan - ${classSubject}</div>
           </div>
           
           <div class="lp-period-head"><span class="lp-period-name lp-editable">${p.name}</span><span class="lp-period-num lp-editable">TIME: ${p.time} | PERIOD ${p.num}</span></div>
           <div class="lp-block-row lp-editable"><span class="lp-block-lbl">Focus:</span> ${p.focus}</div>
           <div class="lp-block-row lp-editable"><span class="lp-block-lbl">Objectives:</span> ${p.obj}</div>
           <div class="lp-block-row lp-editable"><span class="lp-block-lbl">Method/Aids:</span> ${p.aids}</div>
-          <div class="lp-block-row lp-editable"><span class="lp-block-lbl">Process:</span> ${p.pres}</div>
+          
+          <!-- PROCESS: Timing wala part (Jaisa AI ne diya hai waisa hi) -->
+          <div class="lp-block-row lp-editable">
+              <span class="lp-block-lbl">Process:</span> 
+              <div style="background: #fdfdfd; padding: 8px; border-left: 3px solid var(--coral); margin-top: 5px;">
+                  ${processHtml}
+              </div>
+          </div>
+          
           <div class="lp-block-row lp-editable"><span class="lp-block-lbl">Assessment:</span> ${p.ques}</div>
           <div class="lp-block-row lp-editable"><span class="lp-block-lbl">Homework:</span> ${p.hmwk}</div>
           
-          <!-- Signatures ke liye khali div -->
-          <div class="lp-injected-sig"></div>
+          <!-- SIGNATURE: Har Card ke neeche dynamic signatures -->
+          <div style="display: flex; justify-content: space-between; margin-top: 30px; padding-top: 10px; border-top: 1px dashed #ccc;">
+              <div style="text-align: center; font-size: 12px; width: 30%;"><div style="border-top: 1px solid #000; margin-bottom: 5px;"></div>${auth1}</div>
+              <div style="text-align: center; font-size: 12px; width: 30%;"><div style="border-top: 1px solid #000; margin-bottom: 5px;"></div>${auth2}</div>
+              <div style="text-align: center; font-size: 12px; width: 30%;"><div style="border-top: 1px solid #000; margin-bottom: 5px;"></div>${auth3}</div>
+          </div>
+
         </div>`;
     });
   }
@@ -651,9 +681,10 @@ STRICT RULES:
     const t = document.getElementById('inpModalTeacher').value || '[Teacher Name]';
     const d = document.getElementById('inpModalDesig').value || '[Designation]';
     const s = document.getElementById('inpModalSchool').value || '[SCHOOL NAME]';
+    
     document.getElementById('outTeacher').innerText = t;
     document.getElementById('outDesignation').innerText = d;
-    document.getElementById('outSchool').innerText = s;
+    document.getElementById('outSchool').innerText = s; // Header update
     
     // 3 Authorities
     let sigs = `<div class="lp-sig-box"><div class="lp-sig-line"></div>Subject Teacher</div>`;
@@ -662,28 +693,34 @@ STRICT RULES:
       if(val) sigs += `<div class="lp-sig-box"><div class="lp-sig-line"></div>${val}</div>`;
     });
     document.getElementById('lpSigContainer').innerHTML = sigs;
+    
+    // NAYA FIX: Card View ko dobara render karo taaki naya naam dikhe
+    const rawPlan = document.getElementById('rawPlanInput').value.trim();
+    if(rawPlan) {
+        executeSmartParser(); // Isse renderModelBCards dobara chalega aur naya outSchool uthayega
+    }
+
     closeLPModal();
   }
 
   // Card View Print Options Logic
-    function handlePeriodHeaderRepeat(chk) { 
-      // Header ko print me force dikhane ke liye class lagao
-      const headerClass = chk ? 'show-period-headers' : '';
+  function handlePeriodPageBreak(chk) { 
+      document.getElementById('viewMode3').classList.toggle('separate-period-pages', chk); 
+  }
+  function handlePeriodHeaderRepeat(chk) { 
       document.getElementById('viewMode3').classList.toggle('show-period-headers', chk);
-      
-      // Print me bhi header dikhe, iske liye ek global class body par lagao
       if(chk) document.body.classList.add('force-print-headers');
       else document.body.classList.remove('force-print-headers');
   }
-
   function handlePeriodSigRepeat(chk) { 
-      // Signature ko print me force dikhane ke liye class lagao
       document.getElementById('viewMode3').classList.toggle('show-period-sigs', chk);
-      
       if(chk) document.body.classList.add('force-print-sigs');
       else document.body.classList.remove('force-print-sigs');
   }
-</script>
 
+  document.addEventListener('DOMContentLoaded', () => { handleBookSelect(); });
+</script>
+<div id="akmFooterMount"></div>
+<script src="../assets/js/akm-shell.js"></script>
 </body>
 </html>

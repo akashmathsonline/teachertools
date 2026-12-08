@@ -12,7 +12,7 @@
       "name": "Smart Slides",
       "icon": "📊",
       "category": "content",
-      "description": "Present PPT/PDF on smart boards with stylus annotation",
+      "description": "Present PPT/PDF on smart boards in clean full-screen mode",
       "status": "ready",
       "url": "tools/smart-slides.html"
     },

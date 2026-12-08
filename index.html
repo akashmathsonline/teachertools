@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FF6B35">
-  <title>Teacher's Tools | Free Tools for Teachers</title>
-  <link rel="icon" href="assets/favicon.ico.png">
+  <meta name="theme-color" content="#2E2A4A">
+  <title>Teacher's Tools — Akash Srivastva</title>
+  <link rel="icon" href="favicon.ico">
   <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -73,6 +73,9 @@
     </div>
   </aside>
 
+  <!-- UNIFIED AKASHMATHS HEADER -->
+  <div id="akmHeaderMount"></div>
+
   <!-- ============================
        SEARCH OVERLAY
        ============================ -->
@@ -87,39 +90,14 @@
     </div>
   </div>
 
-  <!-- ============================
-       TOP BAR
-       ============================ -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <button class="topbar-btn" onclick="openSidebar()" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      <div class="topbar-logo">
-        <div class="topbar-logo-icon">TT</div>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+        <button class="topbar-btn" onclick="openSearch()" aria-label="Search Tools" title="Search Tools">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
       </div>
-
-      <button class="topbar-btn" onclick="openSearch()" aria-label="Search">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- ============================
-       MAIN CONTENT
-       ============================ -->
-  <main class="main">
-
-    <!-- HEADER SECTION -->
-    <section class="hero-section">
       <h1 class="hero-title">
         Teacher's Tools
         <span class="verified-badge">✓</span>
@@ -134,7 +112,7 @@
         <a href="https://wa.me/919431685016" target="_blank" class="social-icon social-wa" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
-        <a href="https://youtube.com/@EduVoyage123" target="_blank" class="social-icon social-yt" aria-label="YouTube">
+        <a href="https://www.youtube.com/@kissagoAkash" target="_blank" class="social-icon social-yt" aria-label="YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/akash-srivastva-4b5437237" target="_blank" class="social-icon social-in" aria-label="LinkedIn">
@@ -172,11 +150,11 @@
         <div class="quick-arrow">→</div>
       </a>
 
-      <a href="tools/poster-maker.html" class="quick-card quick-navy">
-        <div class="quick-icon">📄</div>
+      <a href="https://www.akashmaths.online/p/qp-formatter-blueprint-teachers-tools.html" class="quick-card quick-navy">
+        <div class="quick-icon">📋</div>
         <div class="quick-text">
-          <h3>Poster Maker</h3>
-          <p>Create & share</p>
+          <h3>QP Formatter</h3>
+          <p>CBSE Blueprints</p>
         </div>
         <div class="quick-arrow">→</div>
       </a>
@@ -248,13 +226,12 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <p>© 2026 Teacher's Tools · Made with ❤️ by Akash Srivastva</p>
-    </footer>
-
   </main>
 
+  <!-- UNIFIED AKASHMATHS FOOTER -->
+  <div id="akmFooterMount"></div>
+
+  <script src="assets/js/akm-shell.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
   // Register Service Worker
